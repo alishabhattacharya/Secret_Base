@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Base</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1 id="displayBaseName">Study Base</h1>
+        <p>Your little corner of productivity</p>
+    </div>
+    <div class="topbar-right">
+        <span class="coin-display">🪙 <span id="coinCount">50</span></span>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <section class="room-section">
+        <div class="room-heading">
+            <h2>My Secret Base</h2>
+            <button class="small-button" id="renameButton">✏️ Rename Base</button>
+        </div>
+
+        <div class="room" id="room">
+            <div class="floor-rug"></div>
+
+            <div class="room-message" id="roomMessage">
+                Welcome to your Study Base!
+            </div>
+
+            <div class="furniture bookshelf" data-item="bookshelf">
+                <img src="images/bookself.png" alt="Bookshelf" draggable="false">
+            </div>
+
+            <div class="furniture lamp" data-item="lamp">
+                <img src="images/lamp.png" alt="Lamp" draggable="false">
+            </div>
+
+            <div class="furniture desk" data-item="desk">
+                <img src="images/desk.png" alt="Desk" draggable="false">
+            </div>
+
+            <div class="furniture chair" id="studyChair" data-item="chair">
+                <img src="images/chair.png" alt="Study chair" draggable="false">
+            </div>
+
+            <div class="player" id="player">
+                <img id="playerImage" src="images/Steven.png" alt="Player character" draggable="false">
+            </div>
+
+            <div class="mobile-controls">
+                <div class="dpad">
+                    <button class="direction up" data-direction="up">▲</button>
+                    <button class="direction left" data-direction="left">◀</button>
+                    <button class="direction right" data-direction="right">▶</button>
+                    <button class="direction down" data-direction="down">▼</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="game-button y-button" id="mobileY">Y</button>
+                    <button class="game-button x-button" id="mobileX">X</button>
+                    <button class="game-button b-button" id="mobileB">B</button>
+                    <button class="game-button a-button" id="mobileA">A</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="room-instructions desktop-instructions">
+            Arrow keys: Move · E: Sit / Stand · A: Shop · Z: Character Customisation
+        </p>
+        <p class="room-instructions mobile-instructions">
+            Use the game controls to move and interact.
+        </p>
+    </section>
+
+    <aside class="sidebar">
+
+        <section class="panel">
+            <h2>🏡 My Base</h2>
+            <p>Give your little space a name.</p>
+            <input id="baseNameInput" type="text" maxlength="30" placeholder="Enter base name">
+            <button class="main-button" id="saveBaseName">Save Name</button>
+        </section>
+
+        <section class="panel">
+            <h2>📚 Study Timer</h2>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <p id="timerStatus">Sit on your study chair to begin.</p>
+
+            <div class="timer-buttons">
+                <button class="main-button" id="startButton">Start</button>
+                <button class="secondary-button" id="resetButton">Reset</button>
+            </div>
+
+            <p class="reward-text">Complete one session to earn 15 coins!</p>
+        </section>
+
+        <section class="panel subject-panel">
+            <h2>📖 Study Subject</h2>
+            <label for="subjectSelect">Choose your subject:</label>
+            <select id="subjectSelect">
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>Social Science</option>
+                <option>English</option>
+                <option>Sanskrit</option>
+                <option>Information Technology</option>
+            </select>
+        </section>
+
+        <section class="panel">
+            <h2>📊 My Statistics</h2>
+
+            <div class="stat-row">
+                <span>Total study time</span>
+                <strong id="totalMinutes">0 min</strong>
+            </div>
+            <div class="stat-row">
+                <span>Sessions completed</span>
+                <strong id="totalSessions">0</strong>
+            </div>
+            <div class="stat-row">
+                <span>Study coins earned</span>
+                <strong id="totalStudyCoins">0</strong>
+            </div>
+
+            <button class="secondary-button" id="toggleSubjectStats">See per subject</button>
+
+            <div class="subject-stats-container hidden" id="subjectStatsContainer">
+                <h3>Subject-wise progress</h3>
+                <div id="subjectStats"></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>🎮 Quick Actions</h2>
+            <button class="secondary-button" id="shopButton">🛍️ Open Shop (A)</button>
+            <button class="secondary-button" id="storageButton">📦 My Storage</button>
+            <button class="secondary-button" id="customiseButton">🎭 Character Customisation (Z)</button>
+            <button class="secondary-button" id="whiteboardButton">📝 Whiteboard</button>
+            <button class="secondary-button" id="softboardButton">📌 Soft Board</button>
+        </section>
+
+    </aside>
+</main>
+
+<!-- SHOP -->
+<div class="modal hidden" id="shopModal">
+    <div class="modal-content">
+        <button class="close-modal" data-close="shopModal">×</button>
+        <h2>🛍️ Furniture Shop</h2>
+        <p class="modal-coins">Your coins: <span id="shopCoinCount">50</span></p>
+        <p class="small-note">You can buy multiple copies of the same item.</p>
+        <div class="shop-grid" id="shopGrid"></div>
+    </div>
+</div>
+
+<!-- STORAGE -->
+<div class="modal hidden" id="storageModal">
+    <div class="modal-content">
+        <button class="close-modal" data-close="storageModal">×</button>
+        <h2>📦 My Storage</h2>
+        <p>Your stored furniture. Place any item back into your room.</p>
+        <div class="shop-grid" id="storageGrid"></div>
+    </div>
+</div>
+
+<!-- CHARACTER CUSTOMISATION -->
+<div class="modal hidden" id="characterModal">
+    <div class="modal-content">
+        <button class="close-modal" data-close="characterModal">×</button>
+        <h2>🎭 Character Customisation</h2>
+        <p>Choose your Study Base companion!</p>
+
+        <div class="character-options">
+            <button class="character-option" data-character="Steven">
+                <img src="images/Steven.png" alt="Steven Stone" draggable="false">
+                <span>Steven</span>
+            </button>
+
+            <button class="character-option" data-character="Cynthia">
+                <img src="images/Cynthia.png" alt="Cynthia" draggable="false">
+                <span>Cynthia</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- RENAME BASE -->
+<div class="modal hidden" id="renameModal">
+    <div class="modal-content">
+        <button class="close-modal" data-close="renameModal">×</button>
+        <h2>✏️ Rename Your Base</h2>
+        <input id="renameInput" type="text" maxlength="30" placeholder="Your base name">
+        <button class="main-button" id="confirmRename">Save</button>
+    </div>
+</div>
+
+<!-- WHITEBOARD -->
+<div class="modal hidden" id="whiteboardModal">
+    <div class="modal-content board-modal-content">
+        <button class="close-modal" data-close="whiteboardModal">×</button>
+        <h2>📝 Whiteboard</h2>
+        <p>Write your reminders, goals or today's tasks.</p>
+        <textarea id="whiteboardText" placeholder="Write here..."></textarea>
+        <button class="main-button" id="saveWhiteboard">Save Notes</button>
+    </div>
+</div>
+
+<!-- SOFT BOARD -->
+<div class="modal hidden" id="softboardModal">
+    <div class="modal-content board-modal-content">
+        <button class="close-modal" data-close="softboardModal">×</button>
+        <h2>📌 Soft Board</h2>
+        <p>Pin your ideas and important reminders here.</p>
+        <textarea id="softboardText" placeholder="Write here..."></textarea>
+        <button class="main-button" id="saveSoftboard">Save Notes</button>
+    </div>
+</div>
+
+<!-- WALL ART IMAGE UPLOAD -->
+<input
+    type="file"
+    id="wallArtUpload"
+    accept="image/*"
+    hidden
+>
+
+<script src="script.js"></script>
+</body>
+</html>
